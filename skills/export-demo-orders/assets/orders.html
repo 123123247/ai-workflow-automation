@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample order register</title>
+<style>
+  body { margin: 3rem auto; padding: 0 1rem; max-width: 42rem; font: 1rem system-ui; color: #172c39; }
+  select, button { font: inherit; padding: .45rem; margin-inline-start: .4rem; }
+  table { width: 100%; border-collapse: collapse; }
+  caption { text-align: left; font-weight: 600; margin-bottom: .5rem; }
+  th, td { padding: .65rem; text-align: left; border-bottom: 1px solid #d1dde4; }
+  th { background: #eaf1f5; }
+</style>
+<main>
+  <h1>Sample order register</h1>
+  <form>
+    <label for="state">Order status</label>
+    <select id="state">
+      <option value="all">All</option>
+      <option value="open">Open</option>
+      <option value="closed">Closed</option>
+    </select>
+    <button>Apply filter</button>
+  </form>
+  <p role="status"></p>
+  <table>
+    <caption>Fictional orders</caption>
+    <thead>
+      <tr><th scope="col">Order ID</th><th scope="col">Item</th><th scope="col">Status</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>DEMO-101</td><td>Cloud notebook</td><td>Open</td></tr>
+      <tr><td>DEMO-102</td><td>Orbit desk tray</td><td>Closed</td></tr>
+      <tr><td>DEMO-103</td><td>Meadow pencil case</td><td>Open</td></tr>
+    </tbody>
+  </table>
+</main>
+<script>
+  const form = document.querySelector("form");
+  const state = document.querySelector("#state");
+  const rows = [...document.querySelectorAll("tbody tr")];
+  const result = document.querySelector('[role="status"]');
+
+  function applyFilter() {
+    for (const row of rows) {
+      const status = row.cells[2].textContent.toLowerCase();
+      row.hidden = state.value !== "all" && status !== state.value;
+    }
+    const count = rows.filter(row => !row.hidden).length;
+    result.textContent = `Filter: ${state.value}. Visible orders: ${count}.`;
+  }
+
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    applyFilter();
+  });
+  applyFilter();
+</script>
+</html>
